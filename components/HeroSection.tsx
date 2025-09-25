@@ -58,7 +58,22 @@ const HeroSection: React.FC = () => {
             <p className="text-lg md:text-xl text-gray-600 max-w-lg mb-8">
               Flik이 나오면 알려드릴게요.
             </p>
-            <GradientButton className="text-lg" href="https://docs.google.com/forms/d/1tsJOdnOUH9skMKROcuevlgHmf-sxjenV9UcyzaXDBhU/edit">Flik을 가장 먼저 플레이하세요!</GradientButton>
+            <GradientButton
+              className="text-lg"
+              href="https://docs.google.com/forms/d/1tsJOdnOUH9skMKROcuevlgHmf-sxjenV9UcyzaXDBhU/edit"
+              onClick={(e) => {
+                if (typeof window !== 'undefined' && (window as any).gtag) {
+                  (window as any).gtag('event', 'click', {
+                    event_category: 'CTA',
+                    event_label: 'hero_flik_play_first',
+                    value: 1
+                  });
+                }
+              }}
+              data-cta="flik-hero"
+            >
+              Flik을 가장 먼저 플레이하세요!
+            </GradientButton>
           </div>
           <div className="lg:w-1/2 flex justify-center lg:justify-end z-10">
             <PhoneMockup />
