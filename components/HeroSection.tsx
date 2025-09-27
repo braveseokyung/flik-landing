@@ -39,7 +39,11 @@ const PhoneMockup: React.FC = () => {
 };
 
 
-const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onShowWaitlist: () => void;
+}
+
+const HeroSection: React.FC<HeroSectionProps> = ({ onShowWaitlist }) => {
   return (
     <section className="min-h-screen flex items-center pt-24 pb-12 relative">
       <div className="container mx-auto px-6 text-center lg:text-left">
@@ -60,8 +64,7 @@ const HeroSection: React.FC = () => {
             </p>
             <GradientButton
               className="text-lg"
-              href="https://docs.google.com/forms/d/1tsJOdnOUH9skMKROcuevlgHmf-sxjenV9UcyzaXDBhU/edit"
-              onClick={(e) => {
+              onClick={() => {
                 if (typeof window !== 'undefined' && (window as any).gtag) {
                   (window as any).gtag('event', 'click', {
                     event_category: 'CTA',
@@ -69,6 +72,7 @@ const HeroSection: React.FC = () => {
                     value: 1
                   });
                 }
+                onShowWaitlist();
               }}
               data-cta="flik-hero"
             >
